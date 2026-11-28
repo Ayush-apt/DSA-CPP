@@ -22,11 +22,10 @@ class Solution {
     }
 
     for (int i = start; i < candidates.size(); ++i) {
-      // Skip duplicate elements at the same recursion level
       if (i > start && candidates[i] == candidates[i - 1]) {
         continue;
       }
-      // Prune branches where the current number exceeds the remaining target
+
       if (candidates[i] > remaining) {
         break;
       }
