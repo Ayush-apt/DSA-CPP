@@ -6,55 +6,59 @@ using namespace std;
 
  Intuition:
  - At every index, make two choices: pick the current candidate or skip it.
- - If picked, add candidates[idx] to ds and recursively call the same
-   index because the same element can be used multiple times.
+ - If candidates[idx] <= target, pick the element, add it to ds and
+   recursively call the same index because elements can be reused.
  - Subtract the picked value from target.
- - If skipped, remove the last picked element using backtracking and
-   move to the next index.
+ - After returning, remove the element using backtracking.
+ - For the not-pick case, move to the next index.
  - When target becomes 0, store the current combination in ans.
- - If target becomes negative, stop that recursive path.
+ - If idx reaches the end of the array, stop that recursive path.
 
  Time Complexity:
  - Exponential, as multiple combinations are explored through recursion.
- - The exact complexity depends on the candidates and target values.
+ - The exact complexity depends on the candidate values and target.
 
  Space Complexity:
- - O(target / min(candidates)) for the recursion depth in the worst case,
+ - O(target / min(candidates)) for recursion depth in the worst case,
    excluding the space used for storing the answer.
+ - The temporary ds is passed by value, so it also creates copies.
 
  Edge Cases:
  - Target is 0.
  - No combination produces the target.
  - A candidate can be used multiple times.
- - A candidate is greater than the remaining target.
+ - Current candidate is greater than the remaining target.
  - Multiple valid combinations exist.
 */
 
-vector<vector<int>> ans;
+void fn(int idx, vector<int>& candidates, vector<vector<int>>& ans, vector<int> ds, int target) {
 
-void fn(int idx, vector<int>& candidates, vector<int>ds, int target){
-    if(idx == candidates.size()){
+    if(target == 0) {
+        ans.push_back(ds);
         return;
     }
-    if(target <= 0){
-        if(target == 0){
-            ans.push_back(ds);
-        }
+
+    if(idx == candidates.size()) {
         return;
-    }   
+    }
 
-    ds.push_back(candidates[idx]);
-    fn(idx, candidates, ds, target - candidates[idx]);
+    if(candidates[idx] <= target) {
+        ds.push_back(candidates[idx]);
+        fn(idx, candidates, ans, ds, target - candidates[idx]);
+        ds.pop_back();
+    }
 
-    ds.pop_back();
-    fn(idx+1, candidates, ds, target);
-
+    fn(idx + 1, candidates, ans, ds, target);
 }
 
 vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
-    vector<int>ds;
-    fn(0, candidates, ds, target);
+    vector<vector<int>> ans;
+    vector<int> ds;
+
+    fn(0, candidates, ans, ds, target);
+
     return ans;
 }
+
 
 // https://leetcode.com/problems/combination-sum/
