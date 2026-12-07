@@ -72,6 +72,8 @@ Each solution includes:
 ## Progress
 
 - Following Striver's A2Z DSA Roadmap
+- **Currently working on:** Recursion
+- **Completed:** Linked List
 - Repository updated regularly as I solve new problems and learn new concepts
 
 ---
