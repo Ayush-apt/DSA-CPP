@@ -54,7 +54,6 @@ void backtrack(string &s, int ind, vector<string>& temp,
         ans.push_back(temp);
         return;
     }
-
     for(int i = ind; i < s.length(); i++) {
         if(isPalindrome(s, ind, i)) {
 
