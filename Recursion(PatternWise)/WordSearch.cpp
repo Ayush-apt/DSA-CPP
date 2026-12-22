@@ -55,14 +55,14 @@ bool dfs(vector<vector<char>>& board, const string& word, int r, int c, int idx)
     }
 
     char temp = board[r][c];
-    board[r][c] = '#'; // Mark cell as visited
+    board[r][c] = '#';
 
     bool found = dfs(board, word, r + 1, c, idx + 1) ||
                     dfs(board, word, r - 1, c, idx + 1) ||
                     dfs(board, word, r, c + 1, idx + 1) ||
                     dfs(board, word, r, c - 1, idx + 1);
 
-    board[r][c] = temp; // Backtrack and restore character
+    board[r][c] = temp;
     return found;
 }
 
