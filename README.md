@@ -81,5 +81,6 @@ Each solution includes:
 ## Connect
 
 **GitHub:** https://github.com/Ayush-apt
+**LinkedIn:**
 
 If you find this repository useful, feel free to ⭐ it.
