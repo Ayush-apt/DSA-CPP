@@ -81,6 +81,6 @@ Each solution includes:
 ## Connect
 
 **GitHub:** https://github.com/Ayush-apt
-**LinkedIn:**
+**LinkedIn:** https://www.linkedin.com/in/ayush-kumar-prajapati-897246412?utm_source=share_via&utm_content=profile&utm_medium=member_android
 
 If you find this repository useful, feel free to ⭐ it.
