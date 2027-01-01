@@ -66,10 +66,4 @@ bool dfs(vector<vector<char>>& board, const string& word, int r, int c, int idx)
     return found;
 }
 
-<<<<<<< HEAD
 // https://leetcode.com/problems/word-search/
-=======
-// https://leetcode.com/problems/word-search/
-
-// Note: End Semester DSA Break Day 6
->>>>>>> 9f1fca0c533718fe3d3a51ed8a1fa6e3c36edf43
